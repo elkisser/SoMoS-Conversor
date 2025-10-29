@@ -1,0 +1,83 @@
+---
+export interface Props {
+  accept: string;
+  onFileSelect: (file: File) => void;
+}
+
+const { accept, onFileSelect } = Astro.props;
+
+// Client-side script
+---
+
+<div class="file-upload-container">
+  <div 
+    class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-400 transition-colors cursor-pointer bg-white"
+    id="dropZone"
+  >
+    <input 
+      type="file" 
+      class="hidden" 
+      id="fileInput"
+      accept={accept}
+    />
+    <div class="space-y-4">
+      <div class="w-12 h-12 mx-auto bg-blue-100 rounded-full flex items-center justify-center">
+        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="text-lg font-medium text-gray-900">Arrastra tu archivo aquí</p>
+        <p class="text-sm text-gray-500">o haz clic para seleccionar</p>
+      </div>
+      <p class="text-xs text-gray-400">Formatos aceptados: {accept}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Drag and drop functionality
+  const dropZone = document.getElementById('dropZone') as HTMLDivElement | null;
+  const fileInput = document.getElementById('fileInput') as HTMLInputElement | null;
+
+  if (dropZone && fileInput) {
+    const preventDefaults = (e: Event) => {
+      e.preventDefault();
+      e.stopPropagation();
+    };
+
+    fileInput.addEventListener('change', (e: Event) => {
+      const target = e.currentTarget as HTMLInputElement;
+      const file = target.files?.[0];
+      if (file) {
+        dropZone.dispatchEvent(new CustomEvent('file-selected', { detail: file }));
+      }
+    });
+
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, preventDefaults, false);
+    });
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+      dropZone.addEventListener(eventName, () => {
+        dropZone.classList.add('border-blue-500', 'bg-blue-50');
+      }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, () => {
+        dropZone.classList.remove('border-blue-500', 'bg-blue-50');
+      }, false);
+    });
+
+    dropZone.addEventListener('drop', (e: DragEvent) => {
+      const files = e.dataTransfer?.files;
+      if (files && files.length > 0 && fileInput.onchange) {
+        const event = { target: { files } } as unknown as Event;
+        fileInput.onchange(event);
+      }
+    });
+  }
+</script>

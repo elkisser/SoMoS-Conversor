@@ -1,0 +1,110 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="relative bg-gradient-to-br from-gray-900 to-black text-white overflow-hidden">
+  <!-- Efecto de partículas en el footer -->
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
+    <div class="absolute top-3/4 right-1/3 w-1 h-1 bg-purple-400 rounded-full animate-pulse" style="animation-delay: 0.5s;"></div>
+    <div class="absolute bottom-1/4 left-1/2 w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 py-16">
+    <!-- Main Footer Content -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <div class="flex items-center space-x-3 mb-6">
+          <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="font-bold text-xl bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+              SoMoS Converter
+            </span>
+            <p class="text-sm text-gray-400">Premium {currentYear}</p>
+          </div>
+        </div>
+        <p class="text-gray-400 max-w-md text-lg">
+          La plataforma de conversión de archivos más avanzada y segura. 
+          Diseñada para profesionales que exigen excelencia.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="font-semibold text-lg mb-4 text-white">Herramientas</h3>
+        <ul class="space-y-3">
+          {['Audio Pro', 'Video 4K', 'Imágenes HD', 'Documentos', 'Archivos'].map(link => (
+            <li>
+              <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center space-x-2 group">
+                <span class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-blue-400 transition-colors"></span>
+                <span>{link}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div>
+        <h3 class="font-semibold text-lg mb-4 text-white">Soporte</h3>
+        <ul class="space-y-3">
+          {['Centro de Ayuda', 'Tutoriales', 'API Docs', 'Status', 'Contacto'].map(link => (
+            <li>
+              <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center space-x-2 group">
+                <span class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-green-400 transition-colors"></span>
+                <span>{link}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-8 border-t border-gray-800">
+      <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+        <div class="text-gray-400 text-sm">
+          <p>© {currentYear} SoMoS Converter Premium. Todos los derechos reservados.</p>
+        </div>
+        
+        <div class="flex items-center space-x-6">
+          <div class="flex items-center space-x-2 text-sm text-gray-400">
+            <span>Realizado con</span>
+            <span class="text-red-500">❤️</span>
+            <span>por</span>
+            <a 
+              href="https://somos-env.netlify.app" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 hover:from-cyan-300 hover:to-blue-300 transition-all duration-300"
+            >
+              SoMoS
+            </a>
+          </div>
+          
+          <!-- Social Links -->
+          <div class="flex items-center space-x-4">
+            {[
+              { icon: '🐦', label: 'Twitter' },
+              { icon: '💼', label: 'LinkedIn' },
+              { icon: '🐙', label: 'GitHub' }
+            ].map(social => (
+              <a 
+                href="#" 
+                class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 flex items-center justify-center transition-all duration-300 hover:scale-110"
+                title={social.label}
+              >
+                <span class="text-sm">{social.icon}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

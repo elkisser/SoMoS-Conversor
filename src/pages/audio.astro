@@ -1,0 +1,387 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/ui/Header.astro';
+import Footer from '../components/ui/Footer.astro';
+import Particles from '../components/ui/Particles.astro';
+---
+
+<Layout title="Conversor de Audio Pro">
+  <Particles />
+  <Header />
+  
+  <main class="flex-1 relative">
+    <!-- Hero Section Audio -->
+    <section class="relative min-h-[60vh] flex items-center justify-center px-4 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900">
+      <div class="absolute inset-0 bg-black/20"></div>
+      <div class="relative max-w-6xl mx-auto text-center text-white z-10">
+        <div class="inline-flex items-center space-x-2 glass rounded-full px-6 py-3 mb-6 border border-white/20">
+          <span class="text-lg">🎵</span>
+          <span class="font-semibold">AUDIO PROFESIONAL</span>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+          <span class="block text-white">Convierte</span>
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">
+            Audio Como Expertos
+          </span>
+        </h1>
+
+        <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed font-light text-gray-200">
+          Herramientas profesionales de audio. Conversión de calidad de estudio, 
+          efectos avanzados y procesamiento IA para resultados perfectos.
+        </p>
+      </div>
+    </section>
+
+    <!-- Converter Section -->
+    <section class="py-20 bg-gradient-to-b from-white to-gray-50">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="card-premium p-8 md:p-12">
+          <!-- Stats Bar -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+            {[
+              { icon: '⚡', value: 'Ultra Rápido', desc: 'Conversión' },
+              { icon: '🎚️', value: 'Control Total', desc: 'Parámetros' },
+              { icon: '🔊', value: 'Calidad Estudio', desc: 'Resultados' },
+              { icon: '🤖', value: 'IA Avanzada', desc: 'Procesamiento' }
+            ].map(stat => (
+              <div class="text-center p-4 rounded-2xl bg-gradient-to-br from-gray-50 to-white border border-gray-100">
+                <div class="text-2xl mb-2">{stat.icon}</div>
+                <div class="font-bold text-gray-900 text-lg">{stat.value}</div>
+                <div class="text-sm text-gray-500">{stat.desc}</div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Converter Interface -->
+          <div id="audio-converter-app">
+            <!-- File Upload Premium -->
+            <div class="mb-12">
+              <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center space-x-3">
+                <span class="w-2 h-8 bg-gradient-to-b from-blue-500 to-purple-500 rounded-full"></span>
+                <span>1. Sube tu Archivo de Audio</span>
+              </h2>
+              
+              <div 
+                class="border-3 border-dashed border-gray-200 rounded-3xl p-12 text-center hover:border-blue-400 transition-all duration-500 cursor-pointer bg-gradient-to-br from-gray-50 to-white hover-lift group"
+                id="audio-drop-zone"
+              >
+                <input 
+                  type="file" 
+                  class="hidden" 
+                  id="audio-file-input"
+                  accept="audio/*,.mp3,.wav,.flac,.aac,.ogg,.m4a,.wma"
+                />
+                <div class="space-y-6">
+                  <div class="w-20 h-20 mx-auto bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <span class="text-3xl">🎵</span>
+                  </div>
+                  <div>
+                    <p class="text-2xl font-bold text-gray-900 mb-2">Arrastra tu audio aquí</p>
+                    <p class="text-lg text-gray-600">o haz clic para seleccionar</p>
+                  </div>
+                  <div class="flex flex-wrap justify-center gap-2 max-w-md mx-auto">
+                    {['MP3', 'WAV', 'FLAC', 'AAC', 'OGG', 'M4A'].map(format => (
+                      <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
+                        {format}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- File Info -->
+            <div id="audio-file-info" class="hidden mb-8">
+              <div class="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-2xl p-6">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center">
+                      <span class="text-2xl">✅</span>
+                    </div>
+                    <div>
+                      <p class="font-bold text-gray-900 text-lg" id="audio-selected-file-name"></p>
+                      <p class="text-gray-600" id="audio-selected-file-size"></p>
+                    </div>
+                  </div>
+                  <button 
+                    id="audio-remove-file"
+                    class="p-2 hover:bg-white rounded-lg transition-colors duration-200"
+                  >
+                    <span class="text-2xl">🗑️</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Conversion Options -->
+            <div class="mb-12">
+              <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center space-x-3">
+                <span class="w-2 h-8 bg-gradient-to-b from-purple-500 to-pink-500 rounded-full"></span>
+                <span>2. Configuración Profesional</span>
+              </h2>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Basic Settings -->
+                <div class="space-y-6">
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-900 mb-3">
+                      Formato de Salida
+                    </label>
+                    <select class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200">
+                      <option value="mp3">MP3 - Compatibilidad Universal</option>
+                      <option value="wav">WAV - Calidad de Estudio</option>
+                      <option value="flac">FLAC - Sin Pérdidas</option>
+                      <option value="aac">AAC - Alta Eficiencia</option>
+                      <option value="ogg">OGG - Open Source</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-900 mb-3">
+                      Calidad de Audio
+                    </label>
+                    <div class="space-y-3">
+                      {[
+                        { value: '320', label: 'Excelente (320 kbps)', desc: 'Calidad de streaming profesional' },
+                        { value: '256', label: 'Muy Alta (256 kbps)', desc: 'Balance perfecto calidad/tamaño' },
+                        { value: '192', label: 'Alta (192 kbps)', desc: 'Buena calidad para la mayoría de usos' },
+                        { value: '128', label: 'Estándar (128 kbps)', desc: 'Calidad aceptable, archivos pequeños' }
+                      ].map(quality => (
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors duration-200 cursor-pointer">
+                          <input type="radio" name="quality" value={quality.value} class="mt-1 text-blue-600 focus:ring-blue-500" />
+                          <div>
+                            <div class="font-medium text-gray-900">{quality.label}</div>
+                            <div class="text-sm text-gray-500">{quality.desc}</div>
+                          </div>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Advanced Settings -->
+                <div class="space-y-6">
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-900 mb-3">
+                      Efectos y Procesamiento
+                    </label>
+                    <div class="space-y-3">
+                      {[
+                        { id: 'normalize', label: 'Normalizar Volumen', desc: 'Ajusta el volumen automáticamente' },
+                        { id: 'remove-noise', label: 'Reducción de Ruido IA', desc: 'Elimina ruido de fondo inteligentemente' },
+                        { id: 'enhance', label: 'Mejora de Audio IA', desc: 'Mejora la claridad y calidad' },
+                        { id: 'fade', label: 'Fundidos de Entrada/Salida', desc: 'Suaviza el inicio y final' }
+                      ].map(effect => (
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:border-purple-300 transition-colors duration-200 cursor-pointer">
+                          <input type="checkbox" id={effect.id} class="rounded text-purple-600 focus:ring-purple-500" />
+                          <div>
+                            <div class="font-medium text-gray-900">{effect.label}</div>
+                            <div class="text-sm text-gray-500">{effect.desc}</div>
+                          </div>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
+                  <!-- Trim Options -->
+                  <div class="p-4 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl border border-blue-200">
+                    <label class="flex items-center space-x-3 mb-3">
+                      <input type="checkbox" id="audio-trim" class="rounded text-blue-600 focus:ring-blue-500" />
+                      <span class="font-semibold text-gray-900">Recortar Audio</span>
+                    </label>
+                    <div id="audio-trim-options" class="hidden space-y-3 mt-3">
+                      <div class="grid grid-cols-2 gap-4">
+                        <div>
+                          <label class="block text-xs font-medium text-gray-700 mb-1">Inicio (mm:ss)</label>
+                          <input type="text" value="00:00" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-medium text-gray-700 mb-1">Duración (mm:ss)</label>
+                          <input type="text" placeholder="Auto" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Convert Button -->
+            <div class="text-center">
+              <button 
+                id="audio-convert-btn"
+                disabled
+                class="btn-premium text-lg px-12 py-4 rounded-2xl disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              >
+                <span class="flex items-center space-x-3">
+                  <span>🚀 Convertir Audio</span>
+                  <span class="text-sm opacity-80">Procesamiento IA</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-gradient-to-br from-gray-900 to-black text-white">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-black mb-6">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">
+              Tecnología de Audio
+            </span> Avanzada
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[
+            {
+              icon: '🤖',
+              title: 'IA de Mejora',
+              features: ['Reducción inteligente de ruido', 'Mejora de frecuencias', 'Normalización automática']
+            },
+            {
+              icon: '⚡',
+              title: 'Rendimiento',
+              features: ['Procesamiento multinúcleo', 'Aceleración GPU', 'Conversión batch']
+            },
+            {
+              icon: '🎛️',
+              title: 'Control Profesional',
+              features: ['Editores de waveform', 'Efectos en tiempo real', 'Análisis espectral']
+            }
+          ].map(feature => (
+            <div class="glass rounded-2xl p-8 border border-white/10 hover-lift group">
+              <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
+                {feature.icon}
+              </div>
+              <h3 class="text-2xl font-bold mb-4">{feature.title}</h3>
+              <ul class="space-y-3">
+                {feature.features.map(item => (
+                  <li class="flex items-center space-x-3 text-gray-300">
+                    <span class="w-2 h-2 bg-cyan-400 rounded-full"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    // JavaScript para el conversor de audio
+    document.addEventListener('DOMContentLoaded', function() {
+      const dropZone = document.getElementById('audio-drop-zone') as HTMLElement | null;
+      const fileInput = document.getElementById('audio-file-input') as HTMLInputElement | null;
+      const fileInfo = document.getElementById('audio-file-info') as HTMLElement | null;
+      const convertBtn = document.getElementById('audio-convert-btn') as HTMLButtonElement | null;
+      const trimCheckbox = document.getElementById('audio-trim') as HTMLInputElement | null;
+      const trimOptions = document.getElementById('audio-trim-options') as HTMLElement | null;
+
+      // Validación de existencia de elementos
+      if (!dropZone || !fileInput || !fileInfo || !convertBtn || !trimCheckbox || !trimOptions) {
+        console.warn('Elementos del DOM no encontrados para el conversor de audio.');
+        return;
+      }
+
+      // Drag & Drop
+      dropZone.addEventListener('click', () => fileInput.click());
+      
+      ['dragenter', 'dragover', 'dragleave', 'drop'].forEach((eventName) => {
+        dropZone.addEventListener(eventName, preventDefaults as EventListener, false);
+      });
+
+      function preventDefaults(e: Event): void {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+      ['dragenter', 'dragover'].forEach(eventName => {
+        dropZone.addEventListener(eventName, () => {
+          dropZone.classList.add('border-blue-500', 'bg-blue-50');
+        }, false);
+      });
+
+      ['dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, () => {
+          dropZone.classList.remove('border-blue-500', 'bg-blue-50');
+        }, false);
+      });
+
+      dropZone.addEventListener('drop', (e: DragEvent) => {
+        if (!e.dataTransfer) return;
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          handleFileSelect(files[0]);
+        }
+      });
+
+      fileInput.addEventListener('change', (e: Event) => {
+        const input = e.target as HTMLInputElement | null;
+        if (!input || !input.files || input.files.length === 0) return;
+        handleFileSelect(input.files[0]);
+      });
+
+      function handleFileSelect(file: File): void {
+        // Actualizar UI con información del archivo
+        const nameEl = document.getElementById('audio-selected-file-name') as HTMLElement | null;
+        const sizeEl = document.getElementById('audio-selected-file-size') as HTMLElement | null;
+        if (nameEl) nameEl.textContent = file.name;
+        if (sizeEl) sizeEl.textContent = formatFileSize(file.size);
+        fileInfo?.classList.remove('hidden');
+        if (convertBtn) convertBtn.disabled = false;
+      }
+
+      function formatFileSize(bytes: number): string {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+      }
+
+      // Toggle trim options
+      trimCheckbox.addEventListener('change', (e: Event) => {
+        const checkbox = e.target as HTMLInputElement | null;
+        trimOptions.classList.toggle('hidden', !(checkbox && checkbox.checked));
+      });
+
+      // Convert button handler
+      convertBtn.addEventListener('click', async function(this: HTMLButtonElement) {
+        // Aquí iría la lógica de conversión real
+        this.innerHTML = `
+          <span class="flex items-center space-x-3">
+            <div class="loading-spinner-premium"></div>
+            <span>Procesando con IA...</span>
+          </span>
+        `;
+        
+        // Simular procesamiento
+        setTimeout(() => {
+          this.innerHTML = `
+            <span class="flex items-center space-x-3">
+              <span>✅ Conversión Completa</span>
+            </span>
+          `;
+          // Reset después de 2 segundos
+          setTimeout(() => {
+            this.innerHTML = `
+              <span class="flex items-center space-x-3">
+                <span>🚀 Convertir Audio</span>
+                <span class="text-sm opacity-80">Procesamiento IA</span>
+              </span>
+            `;
+          }, 2000);
+        }, 3000);
+      });
+    });
+  </script>
+</Layout>

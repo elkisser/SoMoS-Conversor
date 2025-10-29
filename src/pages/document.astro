@@ -1,0 +1,396 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/ui/Header.astro';
+import Footer from '../components/ui/Footer.astro';
+import Particles from '../components/ui/Particles.astro';
+---
+
+<Layout title="Conversor de Documentos Pro">
+  <Particles />
+  <Header />
+  
+  <main class="flex-1 relative">
+    <!-- Hero Section Documentos -->
+    <section class="relative min-h-[60vh] flex items-center justify-center px-4 bg-gradient-to-br from-orange-900 via-red-900 to-rose-900">
+      <div class="absolute inset-0 bg-black/20"></div>
+      <div class="relative max-w-6xl mx-auto text-center text-white z-10">
+        <div class="inline-flex items-center space-x-2 glass rounded-full px-6 py-3 mb-6 border border-white/20">
+          <span class="text-lg">📄</span>
+          <span class="font-semibold">DOCUMENTOS PROFESIONALES</span>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+          <span class="block text-white">Convierte</span>
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-400">
+            Documentos
+          </span>
+        </h1>
+
+        <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed font-light text-gray-200">
+          Conversión avanzada de documentos con OCR, compresión inteligente 
+          y preservación perfecta de formato y estilo.
+        </p>
+      </div>
+    </section>
+
+    <!-- Converter Section -->
+    <section class="py-20 bg-gradient-to-b from-white to-gray-50">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="card-premium p-8 md:p-12">
+          <!-- Stats Bar -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+            {[
+              { icon: '🔍', value: 'OCR Avanzado', desc: 'Reconocimiento de texto' },
+              { icon: '📊', value: 'Formato Perfecto', desc: 'Preservación de estilo' },
+              { icon: '💾', value: 'Compresión IA', desc: 'PDF Optimizados' },
+              { icon: '🔒', value: 'Seguridad', desc: 'Encriptación' }
+            ].map(stat => (
+              <div class="text-center p-4 rounded-2xl bg-gradient-to-br from-gray-50 to-white border border-gray-100">
+                <div class="text-2xl mb-2">{stat.icon}</div>
+                <div class="font-bold text-gray-900 text-lg">{stat.value}</div>
+                <div class="text-sm text-gray-500">{stat.desc}</div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Converter Interface -->
+          <div id="document-converter-app">
+            <!-- File Upload Premium -->
+            <div class="mb-12">
+              <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center space-x-3">
+                <span class="w-2 h-8 bg-gradient-to-b from-orange-500 to-red-500 rounded-full"></span>
+                <span>1. Sube tus Documentos</span>
+              </h2>
+              
+              <div 
+                class="border-3 border-dashed border-gray-200 rounded-3xl p-12 text-center hover:border-orange-400 transition-all duration-500 cursor-pointer bg-gradient-to-br from-gray-50 to-white hover-lift group"
+                id="document-drop-zone"
+              >
+                <input 
+                  type="file" 
+                  class="hidden" 
+                  id="document-file-input"
+                  accept=".pdf,.doc,.docx,.txt,.rtf,.odt,.ppt,.pptx,.xls,.xlsx,.pages,.numbers,.key"
+                  multiple
+                />
+                <div class="space-y-6">
+                  <div class="w-20 h-20 mx-auto bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <span class="text-3xl">📄</span>
+                  </div>
+                  <div>
+                    <p class="text-2xl font-bold text-gray-900 mb-2">Arrastra tus documentos aquí</p>
+                    <p class="text-lg text-gray-600">o haz clic para seleccionar (múltiples)</p>
+                  </div>
+                  <div class="flex flex-wrap justify-center gap-2 max-w-md mx-auto">
+                    {['PDF', 'DOCX', 'TXT', 'PPTX', 'XLSX', 'ODT', 'RTF'].map(format => (
+                      <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm font-medium">
+                        {format}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- File Info -->
+            <div id="document-file-info" class="hidden mb-8">
+              <div class="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-2xl p-6">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center">
+                      <span class="text-2xl">✅</span>
+                    </div>
+                    <div>
+                      <p class="font-bold text-gray-900 text-lg" id="document-selected-file-name"></p>
+                      <p class="text-gray-600" id="document-selected-file-count"></p>
+                    </div>
+                  </div>
+                  <button 
+                    id="document-remove-file"
+                    class="p-2 hover:bg-white rounded-lg transition-colors duration-200"
+                  >
+                    <span class="text-2xl">🗑️</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Conversion Options -->
+            <div class="mb-12">
+              <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center space-x-3">
+                <span class="w-2 h-8 bg-gradient-to-b from-red-500 to-rose-500 rounded-full"></span>
+                <span>2. Configuración de Documentos</span>
+              </h2>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Basic Settings -->
+                <div class="space-y-6">
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-900 mb-3">
+                      Formato de Salida
+                    </label>
+                    <select class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all duration-200">
+                      <option value="pdf">PDF - Documento Universal</option>
+                      <option value="docx">DOCX - Microsoft Word</option>
+                      <option value="txt">TXT - Texto Plano</option>
+                      <option value="html">HTML - Página Web</option>
+                      <option value="pptx">PPTX - Presentación</option>
+                      <option value="xlsx">XLSX - Hoja de Cálculo</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-900 mb-3">
+                      Calidad y Opciones
+                    </label>
+                    <div class="space-y-4">
+                      <div class="grid grid-cols-2 gap-3">
+                        {[
+                          { value: 'high', label: 'Alta Calidad', desc: 'Máxima fidelidad' },
+                          { value: 'medium', label: 'Balanceado', desc: 'Recomendado' },
+                          { value: 'low', label: 'Optimizado', desc: 'Archivos pequeños' },
+                          { value: 'custom', label: 'Personalizado', desc: 'Ajustes avanzados' }
+                        ].map(quality => (
+                          <label class="flex items-center justify-center p-3 rounded-lg border border-gray-200 hover:border-orange-300 transition-all duration-200 cursor-pointer">
+                            <input type="radio" name="quality" value={quality.value} class="hidden" />
+                            <div class="text-center">
+                              <div class="font-medium text-gray-900 text-sm">{quality.label}</div>
+                              <div class="text-xs text-gray-500">{quality.desc}</div>
+                            </div>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Advanced Settings -->
+                <div class="space-y-6">
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-900 mb-3">
+                      Características Avanzadas
+                    </label>
+                    <div class="space-y-3">
+                      {[
+                        { 
+                          id: 'ocr', 
+                          label: 'OCR Inteligente', 
+                          desc: 'Reconocimiento de texto en imágenes y PDF escaneados' 
+                        },
+                        { 
+                          id: 'compress', 
+                          label: 'Compresión Avanzada', 
+                          desc: 'Reduce tamaño manteniendo calidad' 
+                        },
+                        { 
+                          id: 'watermark', 
+                          label: 'Marca de Agua', 
+                          desc: 'Protege tus documentos' 
+                        },
+                        { 
+                          id: 'encrypt', 
+                          label: 'Encriptación PDF', 
+                          desc: 'Protege con contraseña' 
+                        }
+                      ].map(feature => (
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:border-orange-300 transition-colors duration-200 cursor-pointer">
+                          <input type="checkbox" id={feature.id} class="rounded text-orange-600 focus:ring-orange-500" />
+                          <div class="flex-1">
+                            <div class="font-medium text-gray-900">{feature.label}</div>
+                            <div class="text-sm text-gray-500">{feature.desc}</div>
+                          </div>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
+                  <!-- Batch Options -->
+                  <div class="p-4 bg-gradient-to-br from-orange-50 to-red-50 rounded-xl border border-orange-200">
+                    <h3 class="font-semibold text-gray-900 mb-3">Procesamiento por Lotes</h3>
+                    <div class="space-y-2">
+                      <label class="flex items-center space-x-3">
+                        <input type="checkbox" class="rounded text-orange-600 focus:ring-orange-500" checked />
+                        <span class="text-sm text-gray-700">Combinar en un solo documento</span>
+                      </label>
+                      <label class="flex items-center space-x-3">
+                        <input type="checkbox" class="rounded text-orange-600 focus:ring-orange-500" />
+                        <span class="text-sm text-gray-700">Numeración automática de páginas</span>
+                      </label>
+                      <label class="flex items-center space-x-3">
+                        <input type="checkbox" class="rounded text-orange-600 focus:ring-orange-500" checked />
+                        <span class="text-sm text-gray-700">Índice automático</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Convert Button -->
+            <div class="text-center">
+              <button 
+                id="document-convert-btn"
+                disabled
+                class="btn-premium text-lg px-12 py-4 rounded-2xl disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700"
+              >
+                <span class="flex items-center space-x-3">
+                  <span>📄 Convertir Documentos</span>
+                  <span class="text-sm opacity-80">OCR Avanzado</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-gradient-to-br from-gray-900 to-black text-white">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-black mb-6">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-400">
+              Características de Documentos
+            </span> Profesionales
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[
+            {
+              icon: '🔍',
+              title: 'OCR Avanzado',
+              features: ['Reconocimiento de texto en imágenes', 'Múltiples idiomas', 'Preservación de formato']
+            },
+            {
+              icon: '💾',
+              title: 'Optimización',
+              features: ['Compresión inteligente', 'Reducción de tamaño', 'Calidad preservada']
+            },
+            {
+              icon: '🔒',
+              title: 'Seguridad',
+              features: ['Encriptación AES-256', 'Marcas de agua', 'Protección con contraseña']
+            }
+          ].map(feature => (
+            <div class="glass rounded-2xl p-8 border border-white/10 hover-lift group">
+              <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
+                {feature.icon}
+              </div>
+              <h3 class="text-2xl font-bold mb-4">{feature.title}</h3>
+              <ul class="space-y-3">
+                {feature.features.map(item => (
+                  <li class="flex items-center space-x-3 text-gray-300">
+                    <span class="w-2 h-2 bg-orange-400 rounded-full"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    // JavaScript para el conversor de documentos
+    document.addEventListener('DOMContentLoaded', function() {
+      const dropZone = document.getElementById('document-drop-zone') as HTMLElement | null;
+      const fileInput = document.getElementById('document-file-input') as HTMLInputElement | null;
+      const fileInfo = document.getElementById('document-file-info') as HTMLElement | null;
+      const convertBtn = document.getElementById('document-convert-btn') as HTMLButtonElement | null;
+      let selectedFiles: File[] = [];
+
+      if (!dropZone || !fileInput || !fileInfo || !convertBtn) {
+        console.warn('Elementos del DOM no encontrados para el conversor de documentos.');
+        return;
+      }
+
+      dropZone.addEventListener('click', () => fileInput.click());
+      
+      ['dragenter', 'dragover', 'dragleave', 'drop'].forEach((eventName) => {
+        dropZone.addEventListener(eventName, preventDefaults as EventListener, false);
+      });
+
+      function preventDefaults(e: Event): void {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+      ['dragenter', 'dragover'].forEach(eventName => {
+        dropZone.addEventListener(eventName, () => {
+          dropZone.classList.add('border-orange-500', 'bg-orange-50');
+        }, false);
+      });
+
+      ['dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, () => {
+          dropZone.classList.remove('border-orange-500', 'bg-orange-50');
+        }, false);
+      });
+
+      dropZone.addEventListener('drop', (e: DragEvent) => {
+        if (!e.dataTransfer) return;
+        const files = Array.from(e.dataTransfer.files);
+        handleFileSelect(files);
+      });
+
+      fileInput.addEventListener('change', (e: Event) => {
+        const input = e.target as HTMLInputElement | null;
+        if (!input || !input.files) return;
+        const files = Array.from(input.files);
+        handleFileSelect(files);
+      });
+
+      function handleFileSelect(files: File[]): void {
+        selectedFiles = files;
+        if (files.length > 0) {
+          const fileName = files.length === 1 ? files[0].name : `${files.length} documentos seleccionados`;
+          const nameEl = document.getElementById('document-selected-file-name') as HTMLElement | null;
+          const countEl = document.getElementById('document-selected-file-count') as HTMLElement | null;
+          if (nameEl) nameEl.textContent = fileName;
+          if (countEl) countEl.textContent = files.length === 1 ? formatFileSize(files[0].size) : `${files.length} archivos`;
+          fileInfo?.classList.remove('hidden');
+          if (convertBtn) convertBtn.disabled = false;
+        }
+      }
+
+      function formatFileSize(bytes: number): string {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+      }
+
+      // Convert button handler
+      convertBtn.addEventListener('click', async function(this: HTMLButtonElement) {
+        this.innerHTML = `
+          <span class="flex items-center space-x-3">
+            <div class="loading-spinner-premium"></div>
+            <span>Procesando ${selectedFiles.length} documento(s) con OCR...</span>
+          </span>
+        `;
+        
+        setTimeout(() => {
+          this.innerHTML = `
+            <span class="flex items-center space-x-3">
+              <span>✅ Documentos Convertidos</span>
+            </span>
+          `;
+          setTimeout(() => {
+            this.innerHTML = `
+              <span class="flex items-center space-x-3">
+                <span>📄 Convertir Documentos</span>
+                <span class="text-sm opacity-80">OCR Avanzado</span>
+              </span>
+            `;
+          }, 2000);
+        }, 4000);
+      });
+    });
+  </script>
+</Layout>

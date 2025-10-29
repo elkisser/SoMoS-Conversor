@@ -1,0 +1,45 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+  noParticles?: boolean;
+}
+
+const { 
+  title, 
+  description = "La plataforma de conversión de archivos más avanzada. Procesamiento IA, máxima calidad, velocidad increíble. 100% seguro y gratuito.",
+  noParticles = false 
+} = Astro.props;
+
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#667eea" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content={`${title} - SoMoS Converter Premium`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.jpg" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} - SoMoS Converter Premium`} />
+    <meta name="twitter:description" content={description} />
+    
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} - SoMoS Converter Premium</title>
+  </head>
+  <body class="antialiased bg-white text-gray-900 min-h-screen flex flex-col">
+    <slot />
+    
+    <!-- Scripts de analytics (opcional) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+  </body>
+</html>

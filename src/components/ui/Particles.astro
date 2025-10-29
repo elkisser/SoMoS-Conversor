@@ -1,0 +1,102 @@
+---
+---
+
+<div class="particles-container" id="particles-container">
+    <!-- Las partículas se generan con JavaScript -->
+  </div>
+  
+<script>
+  // @ts-nocheck
+  /** Particle typing disabled by ts-nocheck */
+
+  class ParticlesBackground {
+    container;
+    particles = [];
+    colors = [];
+
+    /** @param {string} containerId */
+    constructor(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) throw new Error(`Container not found: ${containerId}`);
+      this.container = el;
+      this.colors = [
+          'linear-gradient(45deg, #667eea, #764ba2)',
+          'linear-gradient(45deg, #f093fb, #f5576c)',
+          'linear-gradient(45deg, #4facfe, #00f2fe)',
+          'linear-gradient(45deg, #a8edea, #fed6e3)',
+        'linear-gradient(45deg, #d299c2, #fef9d7)'
+      ];
+        
+        this.init();
+      }
+  
+      init() {
+        this.createParticles(15);
+        this.animate();
+      }
+  
+      createParticles(count) {
+        for (let i = 0; i < count; i++) {
+          const particle = document.createElement('div');
+          particle.className = 'particle';
+          
+          // Tamaño aleatorio entre 40px y 120px
+          const size = Math.random() * 80 + 40;
+          
+          // Posición aleatoria
+          const left = Math.random() * 100;
+          const top = Math.random() * 100;
+          
+          // Color aleatorio
+          const color = this.colors[Math.floor(Math.random() * this.colors.length)];
+          
+          // Aplicar estilos
+          particle.style.cssText = `
+            width: ${size}px;
+            height: ${size}px;
+            left: ${left}%;
+            top: ${top}%;
+            background: ${color};
+            opacity: ${Math.random() * 0.3 + 0.1};
+            animation-delay: ${Math.random() * 6}s;
+            filter: blur(${Math.random() * 10 + 5}px);
+          `;
+          
+          this.container.appendChild(particle);
+          this.particles.push({
+            element: particle,
+            x: left,
+            y: top,
+            vx: (Math.random() - 0.5) * 0.2,
+            vy: (Math.random() - 0.5) * 0.2
+          });
+        }
+      }
+  
+      animate() {
+        this.particles.forEach(particle => {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+  
+          // Rebote en los bordes
+          if (particle.x <= 0 || particle.x >= 100) particle.vx *= -1;
+          if (particle.y <= 0 || particle.y >= 100) particle.vy *= -1;
+  
+          // Aplicar nueva posición
+          particle.element.style.left = `${particle.x}%`;
+          particle.element.style.top = `${particle.y}%`;
+        });
+  
+        requestAnimationFrame(() => this.animate());
+      }
+    }
+  
+    // Inicializar cuando el DOM esté listo
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        new ParticlesBackground('particles-container');
+      });
+    } else {
+      new ParticlesBackground('particles-container');
+    }
+  </script>
